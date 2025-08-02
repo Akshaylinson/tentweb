@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wild Camp - Escape into Nature</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .accommodation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-green-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-campground text-2xl text-yellow-400"></i>
+                <span class="text-xl font-bold">Wild Camp</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-yellow-300 transition">Home</a>
+                <a href="#accommodation" class="hover:text-yellow-300 transition">Accommodation</a>
+                <a href="#experience" class="hover:text-yellow-300 transition">Experience</a>
+                <a href="#dining" class="hover:text-yellow-300 transition">Dining</a>
+                <a href="#gallery" class="hover:text-yellow-300 transition">Gallery</a>
+                <a href="#contact" class="hover:text-yellow-300 transition">Contact</a>
+            </div>
+            
+            <button class="md:hidden focus:outline-none" id="menu-toggle">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-green-800 py-2 px-4" id="mobile-menu">
+            <a href="#home" class="block py-2 hover:text-yellow-300 transition">Home</a>
+            <a href="#accommodation" class="block py-2 hover:text-yellow-300 transition">Accommodation</a>
+            <a href="#experience" class="block py-2 hover:text-yellow-300 transition">Experience</a>
+            <a href="#dining" class="block py-2 hover:text-yellow-300 transition">Dining</a>
+            <a href="#gallery" class="block py-2 hover:text-yellow-300 transition">Gallery</a>
+            <a href="#contact" class="block py-2 hover:text-yellow-300 transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero h-screen flex items-center justify-center text-center text-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-pulse">Escape into Nature</h1>
+            <p class="text-xl md:text-2xl mb-8">Where peace meets adventure!</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#accommodation" class="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                    Explore Options
+                </a>
+                <a href="#contact" class="bg-transparent hover:bg-green-800 text-white font-bold py-3 px-6 border-2 border-white rounded-full transition duration-300 transform hover:scale-105">
+                    Book Now
+                </a>
+            </div>
+        </div>
+        
+        <a href="#accommodation" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-white"></i>
+        </a>
+    </section>
+
+    <!-- Accommodation Section -->
+    <section id="accommodation" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-green-900 mb-12">Accommodation & Rates</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Normal Tent -->
+                <div class="accommodation-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1537905569824-f89f14cceb68?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Normal Tent" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Normal Tent</h3>
+                        <p class="text-yellow-600 font-bold mb-4">₹1400/- per person</p>
+                        <p class="text-gray-600 mb-4">Single Tent, Group of 3 Tents, Group of 5 Tents available</p>
+                        <button class="bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded-full w-full transition duration-300">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Arabian Tent -->
+                <div class="accommodation-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Arabian Tent" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Arabian Tent</h3>
+                        <p class="text-yellow-600 font-bold mb-4">₹1800/- per person</p>
+                        <p class="text-gray-600 mb-4">Spacious tent that accommodates up to 6 persons</p>
+                        <button class="bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded-full w-full transition duration-300">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Four-Person Tent -->
+                <div class="accommodation-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1534187886935-1e1236e856c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Four-Person Tent" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Four-Person Tent</h3>
+                        <p class="text-yellow-600 font-bold mb-4">₹1400/- per person</p>
+                        <p class="text-gray-600 mb-4">Only 2 available - perfect for families</p>
+                        <button class="bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded-full w-full transition duration-300">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Cozy Mudhouse -->
+                <div class="accommodation-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1582719471387-6d7658a973a7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Cozy Mudhouse" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Cozy Mudhouse</h3>
+                        <p class="text-yellow-600 font-bold mb-4">₹1600/- per person</p>
+                        <p class="text-gray-600 mb-4">Traditional mudhouse that accommodates up to 8 persons</p>
+                        <button class="bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded-full w-full transition duration-300">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-green-900 mb-12">Your Wild Camp Experience</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-md flex items-start">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-cocktail text-green-700 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Welcome Drink</h3>
+                        <p class="text-gray-600">Refreshing welcome drink upon arrival</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md flex items-start">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-utensils text-green-700 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Dinner & Breakfast</h3>
+                        <p class="text-gray-600">Delicious meals included in your stay</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md flex items-start">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-fire text-green-700 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Campfire</h3>
+                        <p class="text-gray-600">Evening campfire under the stars</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md flex items-start">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-hiking text-green-700 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Sunset Trekking</h3>
+                        <p class="text-gray-600">Guided trek to watch breathtaking sunsets</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md flex items-start">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-water text-green-700 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Waterfall Trekking</h3>
+                        <p class="text-gray-600">Adventure to nearby waterfalls</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md flex items-start">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-wifi text-green-700 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Wi-Fi Connection</h3>
+                        <p class="text-gray-600">Stay connected even in the wild</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#contact" class="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-3 px-8 rounded-full inline-block transition duration-300 transform hover:scale-105">
+                    Book Your Adventure
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-green-900 mb-12">Meals to Savor</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-gray-100 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                        <i class="fas fa-moon mr-3"></i> Dinner
+                    </h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 mr-2"></i>
+                            <span>Ghee Rice or Chapati + Chicken Curry</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                        <i class="fas fa-sun mr-3"></i> Breakfast
+                    </h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 mr-2"></i>
+                            <span>Idly + 2 Types of Chutney</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 mr-2"></i>
+                            <span>OR Puttu + Kadala Curry / Egg Curry</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-green-800 text-white p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-fire mr-3"></i> Live BBQ
+                    </h3>
+                    <p class="mb-4">Available on request for ₹1000 per chicken</p>
+                    <button class="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-full transition duration-300">
+                        Request BBQ
+                    </button>
+                </div>
+                
+                <div class="bg-gray-100 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                        <i class="fas fa-utensils mr-3"></i> Lunch
+                    </h3>
+                    <p class="mb-4">Available for ₹200/- per person</p>
+                    <button class="bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-full transition duration-300">
+                        Add Lunch
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Section -->
+    <section class="parallax h-64 md:h-96 flex items-center justify-center text-center" style="background-image: url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+        <div class="bg-black bg-opacity-50 w-full h-full flex items-center justify-center">
+            <div class="text-white px-4">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Adventure Awaits</h2>
+                <p class="text-xl md:text-2xl mb-6">Create unforgettable memories in nature</p>
+                <a href="#contact" class="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-3 px-8 rounded-full inline-block transition duration-300 transform hover:scale-105">
+                    Book Your Stay
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-green-900 mb-12">Gallery</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Camping" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1537905569824-f89f14cceb68?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Tent" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Campfire" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1517825738774-7de9363ef735?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hiking" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Waterfall" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Arabian Tent" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1534187886935-1e1236e856c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Four-Person Tent" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1582719471387-6d7658a973a7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Mudhouse" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition cursor-pointer">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-green-900 mb-12">What Our Guests Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-gray-100 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Guest" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-green-800">Priya Sharma</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The Arabian Tent was amazing! Spacious and comfortable. The sunset trek was the highlight of our trip. Will definitely come back!"</p>
+                </div>
+                
+                <div class="testimonial-card bg-gray-100 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Guest" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-green-800">Rahul Patel</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Perfect getaway from city life. The food was delicious, especially the BBQ chicken. Staff was very helpful and friendly."</p>
+                </div>
+                
+                <div class="testimonial-card bg-gray-100 p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Guest" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-green-800">Ananya Gupta</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The mudhouse experience was unique and comfortable. Waterfall trek was adventurous. Great place for family outings!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-green-900 mb-12">Additional Services</h2>
+            
+            <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-start mb-6">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-car text-green-700 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Pickup & Drop Service</h3>
+                        <p class="text-gray-600">Available from Koviloor: ₹2500 per jeep (up to 10 persons)</p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-200 pt-6">
+                    <h3 class="text-xl font-bold text-green-800 mb-4">Frequently Asked Questions</h3>
+                    
+                    <div class="mb-4">
+                        <button class="accordion-btn flex justify-between items-center w-full text-left font-medium text-green-800 hover:text-green-600 focus:outline-none">
+                            <span>What should I bring for my camping trip?</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content mt-2 text-gray-600">
+                            <p>We recommend bringing comfortable clothing, sturdy shoes, sunscreen, insect repellent, a hat, personal toiletries, and any medications you may need. Don't forget your camera to capture the beautiful moments!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <button class="accordion-btn flex justify-between items-center w-full text-left font-medium text-green-800 hover:text-green-600 focus:outline-none">
+                            <span>What is your cancellation policy?</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content mt-2 text-gray-600">
+                            <p>Cancellations made 7 days or more before the booking date will receive a full refund. Cancellations made within 3-6 days will receive a 50% refund. No refunds for cancellations within 48 hours of the booking date.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <button class="accordion-btn flex justify-between items-center w-full text-left font-medium text-green-800 hover:text-green-600 focus:outline-none">
+                            <span>Are pets allowed at the campsite?</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content mt-2 text-gray-600">
+                            <p>Yes, we are pet-friendly! Please inform us in advance if you're bringing pets. Pets must be leashed at all times and owners are responsible for cleaning up after them.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-green-900 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Contact Us</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Get in Touch</h3>
+                    <p class="mb-6">Ready to book your nature escape or have questions? Reach out to us!</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-4 text-yellow-400"></i>
+                            <div>
+                                <h4 class="font-bold">Phone</h4>
+                                <p>+91 XXXXXXXXXX</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-4 text-yellow-400"></i>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p>info@wildcamp.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-4 text-yellow-400"></i>
+                            <div>
+                                <h4 class="font-bold">Address</h4>
+                                <p>Wild Camp Nature Retreat, Near Koviloor, Tamil Nadu</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-green-800 hover:bg-green-700 w-10 h-10 rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-green-800 hover:bg-green-700 w-10 h-10 rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-green-800 hover:bg-green-700 w-10 h-10 rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-green-800 hover:bg-green-700 w-10 h-10 rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Send Us a Message</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block mb-1">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 rounded bg-green-800 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block mb-1">Your Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 rounded bg-green-800 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block mb-1">Phone Number</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 rounded bg-green-800 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block mb-1">Your Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 rounded bg-green-800 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-3 px-6 rounded-full transition duration-300 w-full">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-950 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i class="fas fa-campground text-2xl text-yellow-400"></i>
+                    <span class="text-xl font-bold">Wild Camp</span>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p>&copy; 2023 Wild Camp. All rights reserved.</p>
+                    <p class="text-sm text-gray-400 mt-1">Escape into Nature - Where peace meets adventure!</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-yellow-500 text-green-900 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Accordion Functionality
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+        
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Toggle content
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.classList.remove('transform', 'rotate-180');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('transform', 'rotate-180');
+                }
+            });
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
